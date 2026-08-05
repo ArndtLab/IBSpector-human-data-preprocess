@@ -1,0 +1,16 @@
+name = "ParseHelper"
+uuid = "fbcfa692-705a-4950-8842-cafa1b662c43"
+version = "0.1.0"
+authors = ["Peter Arndt <arndt@molgen.mpg.de>"]
+
+[deps]
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+FASTX = "c2308a5c-f048-11e8-3e8a-31650f418d12"
+SQLite = "0aa819cd-b072-5ff4-a722-6bc24af294d9"
+Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+
+[compat]
+DataFrames = "1.8.1"
+FASTX = "2.1.7"
+SQLite = "1.6.1"
+Serialization = "1.11.0"
