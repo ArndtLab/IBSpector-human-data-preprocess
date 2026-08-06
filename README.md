@@ -60,16 +60,24 @@ Run the three notebooks in order (`download.ipynb`, `parse.ipynb`,
 - Set the thread count for the kernel via the `JULIA_NUM_THREADS`
   environment variable before launching VS Code / Jupyter.
 
-### Without Jupyter (headless / command line)
 
-Use `jupyter nbconvert` to execute a notebook in place from the command
-line, without opening the Jupyter UI (useful for the multi-hour
-`parse.ipynb` run):
+### Converting a notebook to a plain Julia script
+
+To run a notebook without Jupyter/IJulia at all, convert it to a `.jl`
+script (written alongside the notebook) and run it directly with `julia`:
 
 ```sh
-JULIA_NUM_THREADS=auto jupyter nbconvert --to notebook --execute --inplace \
-    --ExecutePreprocessor.timeout=-1 parse.ipynb
+jupyter nbconvert --to script parse.ipynb   # writes parse.jl
+julia --project=. -t auto parse.jl
 ```
 
-This still requires an IJulia kernel to be registered (`Pkg.add("IJulia")`),
-but does not require a Jupyter server/UI to be running.
+or 
+
+```sh 
+jupyter nbconvert --to script --stdout parse.ipynb |  julia --project=. -t auto
+```
+
+The script only needs `julia`/`jupyter nbconvert` (no IJulia kernel), and
+relies on `@__DIR__` in the notebook resolving to the script's own
+location, so it must be run as `julia path/to/script.jl` (not `include`d
+from a script living elsewhere).
