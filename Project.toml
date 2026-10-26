@@ -7,3 +7,6 @@ DataFramesMeta = "1313f7d8-7da2-5740-9ea0-a2ca25f37964"
 FASTX = "c2308a5c-f048-11e8-3e8a-31650f418d12"
 ParseHelper = "fbcfa692-705a-4950-8842-cafa1b662c43"
 ProgressMeter = "92933f4c-e287-5a05-a399-4b506db050ca"
+
+[sources]
+ParseHelper = {path = "modules/ParseHelper.jl"}
