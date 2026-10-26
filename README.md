@@ -61,11 +61,30 @@ Run the three notebooks in order (`download.ipynb`, `parse.ipynb`,
   environment variable before launching VS Code / Jupyter.
 
 
-### Converting a notebook to a plain Julia script
+### Without Jupyter: `run_notebook.sh`
 
-To run a notebook without Jupyter/IJulia at all, use 
+To run a notebook without Jupyter/IJulia at all, use the included
+[`run_notebook.sh`](run_notebook.sh) script:
 
+```sh
+./run_notebook.sh [-t THREADS] [-v] NOTEBOOK.ipynb
 ```
-./run_notebook.sh -v <notebook.ipynb> 
+
+for example
+
+```sh
+./run_notebook.sh download.ipynb
+./run_notebook.sh -t 32 -v parse.ipynb
+./run_notebook.sh generate_panel.ipynb
 ```
 
+The script extracts the code cells with `jq` and pipes them into
+`julia --project`, so it only needs `julia` and `jq` (no Jupyter, IJulia
+or `nbconvert`). As in Jupyter, the code runs in the notebook's own
+directory, so `@__DIR__` and relative paths resolve the same way, and the
+nearest project environment found from there upwards is used.
+
+Options:
+
+- `-t THREADS` sets the number of Julia threads (default: 64).
+- `-v` echoes the source of each cell to stderr before it runs.
