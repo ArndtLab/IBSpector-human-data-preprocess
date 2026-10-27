@@ -10,7 +10,7 @@ IBSpector. The pipeline is three Jupyter notebooks, run in order:
 
 ## Requirements
 
-- Julia 1.12 (see `julia_version` in [Manifest.toml](Manifest.toml))
+- Julia 1.13 (see `julia_version` in [Manifest.toml](Manifest.toml))
 - `wget` on `PATH` (used by `download.ipynb`)
 
 ## Install / instantiate packages
@@ -41,7 +41,7 @@ Before running the pipeline, edit `config.jl` to point `rawdir` at wherever
 you want the raw data stored on your machine:
 
 ```julia
-const rawdir = "/scratch/local2/arndt/human-raw"
+const rawdir = "/tmp/human-raw"
 const outdir = @__DIR__
 ```
 
