@@ -15,3 +15,7 @@ log.txt
 # OS / editor
 .DS_Store
 
+
+# Analysis caches / outputs
+*.jd
+*.pol.tsv

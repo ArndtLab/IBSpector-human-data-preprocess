@@ -15,14 +15,21 @@ IBSpector. The pipeline is three Jupyter notebooks, run in order:
 
 ## Install / instantiate packages
 
-This repo is a Julia project with a pinned `Manifest.toml`, and a local
-package, [modules/ParseHelper.jl](modules/ParseHelper.jl), included as a path
-dependency. From the repo root, install all packages (for both the main
-project and the `ParseHelper` sub-package) with:
+This repo is a Julia workspace with one pinned `Manifest.toml` at the root.
+The local packages [modules/ParseHelper.jl](modules/ParseHelper.jl) and
+[modules/LiftOver.jl](modules/LiftOver.jl) (and their `test/` environments)
+are workspace members included as path dependencies, so they share the root
+manifest and have no manifests of their own. From the repo root, install all
+packages with:
 
 ```sh
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
-julia --project=modules/ParseHelper.jl -e 'using Pkg; Pkg.instantiate()'
+```
+
+The module tests run in their workspace test environments, e.g.
+
+```sh
+julia --project=modules/ParseHelper.jl/test modules/ParseHelper.jl/test/runtests.jl
 ```
 
 This only needs to be run once (and again whenever `Project.toml` /
@@ -88,3 +95,12 @@ Options:
 
 - `-t THREADS` sets the number of Julia threads (default: 64).
 - `-v` echoes the source of each cell to stderr before it runs.
+
+## Further analyses
+
+[ibs_spectrum_single_polarize.ipynb](ibs_spectrum_single_polarize.ipynb)
+polarizes the heterozygous SNVs of a single sample (default `HG00097`): it lifts
+them over to the chimpanzee (panTro6) and rhesus macaque (rheMac10) references
+with the local [LiftOver](modules/LiftOver.jl) package and writes
+`<sample>.pol.tsv` to `outdir`. It needs the data from `download.ipynb`.
+Intermediate results are cached as `*.jd` files in `outdir`.

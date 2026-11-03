@@ -14,3 +14,6 @@ DataFrames = "1.8.1"
 FASTX = "2.1.7"
 SQLite = "1.6.1"
 Serialization = "1.11.0"
+
+[workspace]
+projects = ["test"]

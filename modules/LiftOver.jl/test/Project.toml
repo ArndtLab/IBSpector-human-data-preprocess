@@ -1,0 +1,6 @@
+[deps]
+LiftOver = "ba33d00f-94fa-433b-9365-b8f9b2a3435c"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[sources]
+LiftOver = {path = ".."}
