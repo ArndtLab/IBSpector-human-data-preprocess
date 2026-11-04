@@ -12,6 +12,7 @@ IBSpector. The pipeline is three Jupyter notebooks, run in order:
 
 - Julia 1.13 (see `julia_version` in [Manifest.toml](Manifest.toml))
 - `wget` on `PATH` (used by `download.ipynb`)
+- UCSC `liftOver` on `PATH` (only for `ibs_spectrum_single_polarize.ipynb`)
 
 ## Install / instantiate packages
 
@@ -99,8 +100,26 @@ Options:
 ## Further analyses
 
 [ibs_spectrum_single_polarize.ipynb](ibs_spectrum_single_polarize.ipynb)
-polarizes the heterozygous SNVs of a single sample (default `HG00097`): it lifts
-them over to the chimpanzee (panTro6) and rhesus macaque (rheMac10) references
-with the local [LiftOver](modules/LiftOver.jl) package and writes
-`<sample>.pol.tsv` to `outdir`. It needs the data from `download.ipynb`.
-Intermediate results are cached as `*.jd` files in `outdir`.
+polarizes the heterozygous SNVs of a single sample (set `sample` in the
+notebook; default `HG00097`). Polarization is not part of the main pipeline;
+it is only run for individual samples to illustrate the effects of nearby
+mutations.
+
+For each autosome (chr1–22) the notebook reads the sample's genotypes from
+the 1000 Genomes VCF, keeps biallelic SNVs, checks REF against hg38, and
+drops homozygous sites. Each remaining site is lifted over to the chimpanzee
+(panTro6) and rhesus macaque (rheMac10) assemblies with the local
+[LiftOver](modules/LiftOver.jl) package, and the outgroup base at the site is
+read from the corresponding reference. The ancestral allele is taken from
+chimpanzee if its base matches REF or ALT, otherwise from macaque; if
+neither matches (or neither site lifts over), REF is kept as ancestral. If
+ALT is ancestral, the phased genotype is flipped (`0|1` ↔ `1|0`).
+
+The result is written to `<sample>.pol.tsv` in `outdir`, with columns
+`CHROM`, `POS`, `REF`, `ALT`, the 3-bp context in human, chimpanzee and
+macaque (`Hs_seq`, `Pt_seq`, `Rm_seq`; `.` if not lifted over), the original
+genotype `GT` and the polarized genotype `GT_polarized`.
+
+Requirements: the data from `download.ipynb` (including the panTro6/rheMac10
+references and the hg38 liftOver chains) and the UCSC `liftOver` binary on
+`PATH`.
