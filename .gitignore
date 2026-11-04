@@ -8,6 +8,7 @@
 *.log
 log.txt
 *.arrow
+*.pol.tsv
 
 # Jupyter
 .ipynb_checkpoints/
@@ -16,6 +17,3 @@ log.txt
 .DS_Store
 
 
-# Analysis caches / outputs
-*.jd
-*.pol.tsv
